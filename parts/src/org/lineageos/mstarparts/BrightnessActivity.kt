@@ -36,7 +36,7 @@ class BrightnessActivity : Activity(), SeekBar.OnSeekBarChangeListener {
         slider.visibility = View.INVISIBLE
         percentage.visibility = View.INVISIBLE
         Backlight.worker.execute {
-            val value = Backlight.read()
+            val value = Backlight.read(applicationContext)
             runOnUiThread {
                 if (request != latestRequest) return@runOnUiThread
                 if (value == null) return@runOnUiThread showUnavailable()
@@ -60,13 +60,11 @@ class BrightnessActivity : Activity(), SeekBar.OnSeekBarChangeListener {
         if (!fromUser || !bar.isShown) return
         val request = ++latestRequest
         Backlight.worker.execute {
-            val applied = Backlight.write(value)
-            val saved = applied && Backlight.save(applicationContext, value)
+            val applied = Backlight.write(applicationContext, value)
             runOnUiThread {
                 if (request != latestRequest) return@runOnUiThread
                 if (!applied) return@runOnUiThread showUnavailable()
                 percentage.text = getString(R.string.percentage, value)
-                message.setText(if (saved) R.string.controls else R.string.not_saved)
             }
         }
     }

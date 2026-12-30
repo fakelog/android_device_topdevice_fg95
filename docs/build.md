@@ -3,6 +3,7 @@
 ## Source layout
 
 - Device: `device/topdevice/fg95` (this repository, `lineage-18.1` branch).
+- Lights HAL: `hardware/mstar` (`android_hardware_mstar`, branch `lineage-18.1`). Keep the vendor `ILights/default` declaration but exclude the MediaTek Lights binary and init service.
 - Kernel: `kernel/topdevice/m7332`, from [OpenTVLabs/android_kernel_mstar_m7332](https://github.com/OpenTVLabs/android_kernel_mstar_m7332/tree/lineage-18.1) (`lineage-18.1` branch).
 - Vendor: `vendor/topdevice/fg95`, actual authorized vendor inputs and makefiles.
 - Android source: LineageOS `lineage-18.1`, including the ATV product recipes.

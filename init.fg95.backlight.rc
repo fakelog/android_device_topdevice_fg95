@@ -1,2 +1,3 @@
 on boot
     chown system system /sys/devices/backlight/panel_brightness
+    chown system system /sys/devices/backlight/backlight/backlight/brightness

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
+    <integer name="config_screenBrightnessSettingMinimum">1</integer>
     <bool name="config_dreamsActivatedOnSleepByDefault">true</bool>
 </resources>

@@ -30,6 +30,7 @@ PRODUCT_BUILD_SUPER_PARTITION := true
 
 PRODUCT_PACKAGES += \
     MStarParts \
+    android.hardware.lights-service.mstar \
     init_vendor \
     libaudiopolicyengineconfigurable \
     libpolicy-subsystem

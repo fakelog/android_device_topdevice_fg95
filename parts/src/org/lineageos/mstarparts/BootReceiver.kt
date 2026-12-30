@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.UserHandle
+import android.util.Log
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -13,7 +14,9 @@ class BootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         Backlight.worker.execute {
             try {
-                Backlight.restore(context)
+                if (!Backlight.migrate(context)) {
+                    Log.w("MStarParts", "Could not migrate legacy brightness")
+                }
             } finally {
                 pending.finish()
             }

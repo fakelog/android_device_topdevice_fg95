@@ -1,4 +1,4 @@
 type vendor_sysfs_fg95_backlight, fs_type, sysfs_type;
 
 allow init vendor_sysfs_fg95_backlight:file setattr;
-allow system_app vendor_sysfs_fg95_backlight:file { getattr open read write };
+allow hal_light_mstar vendor_sysfs_fg95_backlight:file { getattr open read write };
