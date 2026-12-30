@@ -1,6 +1,6 @@
 android_app {
-    name: "FG95Brightness",
-    srcs: ["src/**/*.java"],
+    name: "MStarParts",
+    srcs: ["src/**/*.kt"],
     certificate: "platform",
     platform_apis: true,
 }

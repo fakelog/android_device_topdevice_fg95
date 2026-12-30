@@ -29,7 +29,7 @@ PRODUCT_BUILD_RECOVERY_IMAGE := false
 PRODUCT_BUILD_SUPER_PARTITION := true
 
 PRODUCT_PACKAGES += \
-    FG95Brightness \
+    MStarParts \
     init_vendor \
     libaudiopolicyengineconfigurable \
     libpolicy-subsystem

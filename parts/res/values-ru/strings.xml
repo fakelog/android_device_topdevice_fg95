@@ -1,5 +1,5 @@
 <resources>
-    <string name="brightness">Яркость экрана</string>
+    <string name="brightness">Подсветка экрана</string>
     <string name="controls">← / → Изменить · ОК или «Назад» — закрыть</string>
     <string name="unavailable">Регулировка яркости недоступна.\nНажмите ОК или «Назад», чтобы закрыть.</string>
     <string name="not_saved">Яркость изменена, но сохранить её для следующего запуска не удалось.</string>

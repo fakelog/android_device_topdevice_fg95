@@ -24,8 +24,8 @@
         android:key="fg95_panel_brightness"
         android:title="@string/fg95_panel_brightness">
         <intent
-            android:targetPackage="org.lineageos.fg95.brightness"
-            android:targetClass="org.lineageos.fg95.brightness.BrightnessActivity" />
+            android:targetPackage="org.lineageos.mstarparts"
+            android:targetClass="org.lineageos.mstarparts.BrightnessActivity" />
     </Preference>
     <Preference
         android:key="advanced_display_settings"
