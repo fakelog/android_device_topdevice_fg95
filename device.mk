@@ -20,7 +20,10 @@ PRODUCT_BUILD_BOOT_IMAGE := true
 PRODUCT_BUILD_RECOVERY_IMAGE := false
 PRODUCT_BUILD_SUPER_PARTITION := true
 
-PRODUCT_PACKAGES += init_vendor
+PRODUCT_PACKAGES += \
+    init_vendor \
+    libaudiopolicyengineconfigurable \
+    libpolicy-subsystem
 
 ifeq ($(TARGET_BUILD_VARIANT):$(FG95_BOOT_DIAGNOSTICS),userdebug:true)
 ifneq ($(strip $(WITH_ADB_INSECURE)),)
