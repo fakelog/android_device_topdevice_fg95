@@ -18,3 +18,20 @@ The vendor makefiles are required, not silently optional. Boot packaging, recove
 No build, hardware test or flash of this product has been performed.
 
 Upstream reference: [LineageOS 18.1 kernel build rules](https://github.com/LineageOS/android_vendor_lineage/blob/lineage-18.1/build/tasks/kernel.mk).
+
+## Optional Android TV Home and Google Play
+
+For a local build, put these three unmodified files in one directory:
+
+- [MindTheGapps-11.0.0-arm-ATV-20261128_212421.zip](https://github.com/MindTheGapps/11.0.0-arm-ATV/releases/tag/MindTheGapps-11.0.0-arm-ATV-20261128_212421)
+- [TVLauncher.apk](https://gitlab.com/MindTheGapps/vendor_gapps_tv/-/raw/c3f3dce46a5b876742f8c8df80c39e72a58aa7a6/common/proprietary/product/priv-app/TVLauncher/TVLauncher.apk)
+- [TVRecommendations.apk](https://gitlab.com/MindTheGapps/vendor_gapps_tv/-/raw/c3f3dce46a5b876742f8c8df80c39e72a58aa7a6/common/proprietary/product/priv-app/TVRecommendations/TVRecommendations.apk)
+
+From the Android root, run `python3 device/topdevice/fg95/tools/prepare-gapps.py /path/to/downloads`.
+The script verifies SHA-256 hashes and prepares ignored local inputs. Do not redistribute them.
+Prepared builds default to Android TV Home, Android TV Core Services, Play Store,
+Play services, Google Services Framework, the authentication bridge and one-time initializer.
+Lineage SetupWizard stays in place. Sign in through Play Store. Assistant and voice search are not included.
+
+Set `FG95_GAPPS=false` for vanilla or `FG95_GAPPS=true` to require the prepared inputs.
+Use a clean install when switching variants: the launcher package names match but the signing certificates differ.

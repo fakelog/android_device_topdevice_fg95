@@ -11,6 +11,7 @@ $(call inherit-product, device/google/atv/products/atv_system_ext.mk)
 $(call inherit-product, device/google/atv/products/atv_product.mk)
 $(call inherit-product, vendor/lineage/config/common_tv.mk)
 $(call inherit-product, device/topdevice/fg95/device.mk)
+include device/topdevice/fg95/gapps.mk
 
 PRODUCT_NAME := lineage_fg95
 PRODUCT_DEVICE := fg95
