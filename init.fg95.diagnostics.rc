@@ -1,0 +1,18 @@
+on post-fs
+    mkdir /cache/fg95 0700 shell shell
+    mkdir /dev/fg95-bootlog 0700 shell shell
+    mount none /cache/fg95 /dev/fg95-bootlog bind
+    start fg95-bootlog
+
+service fg95-bootlog /system/bin/logcat -b main,system,crash,kernel,events -v threadtime -T 1.0 -f /dev/fg95-bootlog/boot.log -r 2048 -n 4
+    class core
+    disabled
+    user shell
+    group log
+
+on early-boot
+    setprop service.adb.tcp.port 5555
+    start adbd
+
+on property:sys.boot_completed=1
+    stop fg95-bootlog

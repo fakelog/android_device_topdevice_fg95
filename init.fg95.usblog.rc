@@ -1,0 +1,21 @@
+on post-fs
+    mkdir /dev/fg95-hwc 0710 root graphics
+    write /dev/fg95-hwc/access pending
+    chown system graphics /dev/fg95-hwc/access
+    mkdir /dev/fg95-usb 0700 root root
+    start fg95-usblog
+
+on boot
+    exec_background u:r:shell:s0 system graphics drmrpc oem_2999 radio -- /system/bin/sh /system/etc/fg95-usblog.sh hwc-access
+
+service fg95-usblog /system/bin/sh /system/etc/fg95-usblog.sh
+    class core
+    disabled
+    oneshot
+    namespace mnt
+    user root
+    group root log
+    seclabel u:r:shell:s0
+
+on property:sys.usb.state=none && property:service.adb.tcp.port=5555
+    start adbd

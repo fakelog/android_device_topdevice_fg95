@@ -12,18 +12,41 @@ PRODUCT_BUILD_VENDOR_IMAGE := true
 PRODUCT_BUILD_PRODUCT_IMAGE := false
 PRODUCT_BUILD_SYSTEM_EXT_IMAGE := false
 PRODUCT_BUILD_ODM_IMAGE := false
-PRODUCT_BUILD_CACHE_IMAGE := false
-PRODUCT_BUILD_USERDATA_IMAGE := false
+PRODUCT_BUILD_CACHE_IMAGE := true
+PRODUCT_BUILD_USERDATA_IMAGE := true
 
-# Boot image packaging, recovery, super and OTA are separate integration
-# milestones. Do not create an installable image from this initial product.
-PRODUCT_BUILD_RAMDISK_IMAGE := false
-PRODUCT_BUILD_BOOT_IMAGE := false
+PRODUCT_BUILD_RAMDISK_IMAGE := true
+PRODUCT_BUILD_BOOT_IMAGE := true
 PRODUCT_BUILD_RECOVERY_IMAGE := false
-PRODUCT_BUILD_SUPER_PARTITION := false
+PRODUCT_BUILD_SUPER_PARTITION := true
+
+PRODUCT_PACKAGES += init_vendor
+
+ifeq ($(TARGET_BUILD_VARIANT):$(FG95_BOOT_DIAGNOSTICS),userdebug:true)
+ifneq ($(strip $(WITH_ADB_INSECURE)),)
+$(error FG95 diagnostics require authenticated ADB)
+endif
+ifeq ($(strip $(FG95_ADB_PUBLIC_KEY)),)
+$(error Set FG95_ADB_PUBLIC_KEY to the diagnostic host's adbkey.pub)
+endif
+PRODUCT_ADB_KEYS := $(FG95_ADB_PUBLIC_KEY)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.logd.kernel=true
+ifeq ($(FG95_USB_LOG),true)
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=none
+PRODUCT_COPY_FILES += \
+    device/topdevice/fg95/init.fg95.usblog.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.fg95.usblog.rc \
+    device/topdevice/fg95/fg95-usblog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/fg95-usblog.sh
+else
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.usb.config=adb
+endif
+PRODUCT_COPY_FILES += \
+    device/topdevice/fg95/init.fg95.diagnostics.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.fg95.diagnostics.rc
+endif
 
 # The external vendor module declarations must describe the real HALs,
 # configuration and services. They may include authorized proprietary
 # components; a prebuilt complete vendor.img is not used.
 FG95_VENDOR_PATH ?= vendor/topdevice/fg95
+PRODUCT_COPY_FILES += \
+    $(FG95_VENDOR_PATH)/config/etc/fstab.m7332:$(TARGET_COPY_OUT_RAMDISK)/fstab.m7332
 $(call inherit-product, $(FG95_VENDOR_PATH)/fg95-vendor.mk)
