@@ -1,7 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 
 PRODUCT_SHIPPING_API_LEVEL := 30
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += ro.radio.noril=true
+PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
+    ro.radio.noril=true \
+    ro.hdmi.device_type=0 \
+    ro.config.media_vol_steps=100 \
+    ro.config.media_vol_default=20
+
+DEVICE_PACKAGE_OVERLAYS += device/topdevice/fg95/overlay
+
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 PRODUCT_USE_DYNAMIC_PARTITION_SIZE := true
 
