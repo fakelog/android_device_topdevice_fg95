@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 DEVICE_PATH := device/topdevice/fg95
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy
 
 TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv7-a-neon

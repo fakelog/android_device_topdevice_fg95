@@ -1,0 +1,1 @@
+genfscon sysfs /devices/backlight/panel_brightness u:object_r:vendor_sysfs_fg95_backlight:s0

@@ -1,0 +1,6 @@
+android_app {
+    name: "FG95Brightness",
+    srcs: ["src/**/*.java"],
+    certificate: "platform",
+    platform_apis: true,
+}

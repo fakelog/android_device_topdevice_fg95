@@ -29,9 +29,13 @@ PRODUCT_BUILD_RECOVERY_IMAGE := false
 PRODUCT_BUILD_SUPER_PARTITION := true
 
 PRODUCT_PACKAGES += \
+    FG95Brightness \
     init_vendor \
     libaudiopolicyengineconfigurable \
     libpolicy-subsystem
+
+PRODUCT_COPY_FILES += \
+    device/topdevice/fg95/init.fg95.backlight.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.fg95.backlight.rc
 
 ifeq ($(TARGET_BUILD_VARIANT):$(FG95_BOOT_DIAGNOSTICS),userdebug:true)
 ifneq ($(strip $(WITH_ADB_INSECURE)),)
