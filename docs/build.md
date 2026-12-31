@@ -3,7 +3,7 @@
 ## Source layout
 
 - Device: `device/topdevice/fg95` (this repository, `lineage-18.1` branch).
-- Lights HAL: `hardware/mstar` (`android_hardware_mstar`, branch `lineage-18.1`). Keep the vendor `ILights/default` declaration but exclude the MediaTek Lights binary and init service.
+- Lights, Memtrack and Health HALs: `hardware/mstar` (`android_hardware_mstar`, branch `lineage-18.1`). Keep the vendor `ILights/default` declaration and the AOSP Memtrack 1.0 and Health 2.1 services. Exclude the MediaTek Lights binary and init service, `memtrack.m7332.so` and `android.hardware.health@2.0-impl-2.1-mediatek.so` from the vendor prebuilts.
 - Kernel: `kernel/topdevice/m7332`, from [OpenTVLabs/android_kernel_mstar_m7332](https://github.com/OpenTVLabs/android_kernel_mstar_m7332/tree/lineage-18.1) (`lineage-18.1` branch).
 - Vendor: `vendor/topdevice/fg95`, actual authorized vendor inputs and makefiles.
 - Android source: LineageOS `lineage-18.1`, including the ATV product recipes.

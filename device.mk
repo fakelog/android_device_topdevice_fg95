@@ -30,7 +30,9 @@ PRODUCT_BUILD_SUPER_PARTITION := true
 
 PRODUCT_PACKAGES += \
     MStarParts \
+    android.hardware.health@2.1-impl.mstar \
     android.hardware.lights-service.mstar \
+    memtrack.m7332 \
     init_vendor \
     libaudiopolicyengineconfigurable \
     libpolicy-subsystem

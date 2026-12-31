@@ -1,2 +1,7 @@
 genfscon sysfs /devices/backlight/panel_brightness u:object_r:vendor_sysfs_fg95_backlight:s0
 genfscon sysfs /devices/backlight/backlight/backlight/brightness u:object_r:vendor_sysfs_fg95_backlight:s0
+genfscon proc /mali/ctx u:object_r:vendor_proc_mali_ctx:s0
+genfscon sysfs /devices/platform/mstar_mci.0/mmc_host/mmc0/mmc0:0001/rev u:object_r:vendor_sysfs_fg95_emmc:s0
+genfscon sysfs /devices/platform/mstar_mci.0/mmc_host/mmc0/mmc0:0001/life_time u:object_r:vendor_sysfs_fg95_emmc:s0
+genfscon sysfs /devices/platform/mstar_mci.0/mmc_host/mmc0/mmc0:0001/pre_eol_info u:object_r:vendor_sysfs_fg95_emmc:s0
+genfscon sysfs /devices/platform/mstar_mci.0/mmc_host/mmc0/mmc0:0001/block/mmcblk0/stat u:object_r:vendor_sysfs_fg95_emmc:s0
