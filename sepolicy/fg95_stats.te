@@ -4,3 +4,6 @@ allow hal_memtrack_default vendor_proc_mali_ctx:file { getattr open read };
 
 type vendor_sysfs_fg95_emmc, fs_type, sysfs_type;
 allow hal_health_default vendor_sysfs_fg95_emmc:file { getattr open read };
+
+type vendor_sysfs_fg95_battery_present, fs_type, sysfs_type;
+allow hal_health_default vendor_sysfs_fg95_battery_present:file { getattr open read };

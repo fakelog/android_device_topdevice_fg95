@@ -8,7 +8,7 @@ $(error Run device/topdevice/fg95/tools/prepare-gapps.py first)
 endif
 
 include $(fg95_gapps_path)/modules.mk
-PRODUCT_PACKAGES += $(fg95_product_apps) $(fg95_system_ext_apps)
+PRODUCT_PACKAGES += $(fg95_product_apps) $(fg95_system_ext_apps) LatinIMEGoogleTvPrebuilt
 
 PRODUCT_COPY_FILES += $(foreach file, \
     etc/permissions/privapp-permissions-atv-amati-product.xml \

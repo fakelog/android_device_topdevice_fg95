@@ -61,9 +61,24 @@ snapshot() {
     sync || failed=1
 }
 
+start_trace() {
+    # Stage in tmpfs so vold can take over the drive after the boot snapshots.
+    trace=$(mktemp -d /dev/fg95-trace.XXXXXXXX) || return 1
+    trap 'rm -f "$trace"/events.txt "$trace"/events.txt.1 "$trace"/events.txt.2 "$trace"/events.txt.3 "$trace"/logcat.err; rmdir "$trace"' EXIT
+    timeout 600 logcat -b main,system,events,crash -v threadtime -T 1 \
+        -f "$trace/events.txt" -r 1024 -n 3 -s \
+        wm_set_resumed_activity wm_on_resume_called wm_activity_launch_time \
+        am_proc_died am_anr am_crash PowerHAL \
+        android.hardware.lights-service.mstar LightsService:E \
+        > /dev/null 2>"$trace/logcat.err" &
+    logger=$!
+}
+
 capture() {
-    out="$usb/FG95-$(cat /proc/sys/kernel/random/boot_id)"
+    folder="FG95-$(cat /proc/sys/kernel/random/boot_id)"
+    out="$usb/$folder"
     mkdir "$out" || return 1
+    start_trace
     failed=0
     snapshot early
     sleep 15
@@ -72,6 +87,14 @@ capture() {
     snapshot late
     [ "$failed" = 0 ] || return 1
     echo 'Snapshots written' > "$out/DONE.TXT" || return 1
+    sync
+}
+
+export_trace() {
+    [ -d "$1/$folder" ] && [ -f "$1/FG95.LOG" ] && [ ! -s "$1/FG95.LOG" ] || return 1
+    cp "$trace"/events.txt* "$trace/logcat.err" "$1/$folder/" || return 1
+    dmesg | awk '/panel_brightness: PWM0/' > "$1/$folder/pwm.txt" || return 1
+    echo 'Trace written' > "$1/$folder/TRACE.TXT" || return 1
     sync
 }
 
@@ -93,6 +116,13 @@ while [ "$seconds" -lt 120 ]; do
             mount -t vfat -o "remount,rw,$opts" "$dev" "$usb" && capture
             result=$?
             umount "$usb" || exit 1
+            [ -n "$logger" ] || exit 1
+            wait "$logger"
+            [ "$?" = 124 ] || exit 1
+            [ -s "$trace/events.txt" ] || [ -s "$trace/events.txt.1" ] || exit 1
+            device_id=$(cat "/sys/class/block/${dev##*/}/dev") || exit 1
+            volume=$(awk -v dev="$device_id" '$3 == dev && $5 ~ /^\/mnt\/media_rw\// {print $5; exit}' /proc/self/mountinfo)
+            [ -n "$volume" ] && export_trace "$volume" || exit 1
             exit "$result"
         fi
         umount "$usb" || exit 1

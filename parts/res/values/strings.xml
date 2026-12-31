@@ -1,7 +1,9 @@
 <resources>
     <string name="app_name" translatable="false">MStarParts</string>
     <string name="brightness">Panel backlight</string>
-    <string name="percentage">%1$d%%</string>
-    <string name="controls">← / → Adjust · OK or Back to close</string>
+    <string name="percentage">Requested: %1$d%%</string>
+    <string name="remote_step">Remote step: %1$d%%</string>
+    <string name="controls">← / → Adjust · ↓ Step\nOK or Back to close</string>
+    <string name="step_controls">OK to change step · ↑ Brightness\nBack to close</string>
     <string name="unavailable">Brightness control is unavailable.\nPress OK or Back to close.</string>
 </resources>

@@ -7,5 +7,6 @@ include $(LOCAL_PATH)/blobs/gapps-gtv/modules.mk
 
 $(foreach app,$(fg95_product_apps) $(fg95_system_ext_apps), \
     $(eval include $(LOCAL_PATH)/gapps-app.mk))
+include $(LOCAL_PATH)/gboard.mk
 endif
 endif
