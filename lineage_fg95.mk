@@ -8,6 +8,7 @@ TARGET_ATV_RES_FORCE := false
 include device/google/atv/products/atv_system.mk
 PRODUCT_PACKAGES := $(filter-out Bluetooth,$(PRODUCT_PACKAGES))
 PRODUCT_PROPERTY_OVERRIDES += atv.setup.bt_remote_pairing=false
+PRODUCT_PACKAGE_OVERLAYS += device/topdevice/fg95/overlay-product
 $(call inherit-product, device/google/atv/products/atv_system_ext.mk)
 $(call inherit-product, device/google/atv/products/atv_product.mk)
 $(call inherit-product, vendor/lineage/config/common_tv.mk)
