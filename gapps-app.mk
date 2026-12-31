@@ -9,12 +9,16 @@ LOCAL_CERTIFICATE := PRESIGNED
 LOCAL_DEX_PREOPT := false
 ifneq ($(filter $(fg95_system_ext_apps),$(app)),)
 LOCAL_SYSTEM_EXT_MODULE := true
-fg95_app_dir := blobs/gapps-atv/system_ext/priv-app/$(app)
+fg95_app_dir := blobs/gapps-gtv/system_ext/priv-app/$(app)
 else
 LOCAL_PRODUCT_MODULE := true
-fg95_app_dir := blobs/gapps-atv/product/priv-app/$(app)
+fg95_app_dir := blobs/gapps-gtv/product/priv-app/$(app)
 endif
-LOCAL_OVERRIDES_PACKAGES := $(addsuffix NoGMS,$(filter TVLauncher TVRecommendations,$(app)))
+ifeq ($(app),TVLauncherXPrebuilt)
+LOCAL_OVERRIDES_PACKAGES := TVLauncher TVRecommendations TVLauncherNoGMS TVRecommendationsNoGMS Catapult
+else ifeq ($(app),SetupWraithPrebuilt)
+LOCAL_OVERRIDES_PACKAGES := LineageSetupWizard Provision
+endif
 LOCAL_SRC_FILES := $(fg95_app_dir)/$(app).apk
 # Do not realign or rewrite Google-signed APKs.
 LOCAL_REPLACE_PREBUILT_APK_INSTALLED := $(LOCAL_PATH)/$(LOCAL_SRC_FILES)

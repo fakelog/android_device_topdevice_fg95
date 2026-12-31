@@ -13,16 +13,16 @@ from zipfile import ZipFile
 ARCHIVE = "MindTheGapps-11.0.0-arm-ATV-20261128_212421.zip"
 HASHES = {
     ARCHIVE: "22406581ebcc6d4edad6a103c0aec4ee023fa8d0d77a898e2d817cd18cc466b9",
-    "TVLauncher.apk": "3eee0aa456256004816a86d053f4fdc8c1ad1267dcdd84b4bedfab4451434514",
-    "TVRecommendations.apk": "18eb5e3b09b5399850780f2dc9970432cc436d2e1e073da35715e9cf9cc51620",
+    "TVLauncherXPrebuilt.apk": "654ede6df74d102e042045f4420fa4a921bf0d4fc8b615477af23c6de1c1578a",
+    "privapp-permissions-atv-amati-product.xml": "b0a1cee2f8066c8f93c0f68ecbb5a77d8a03da9dcda887d4faaec943ee9a1566",
 }
 APPS = {
     "product": {
         "PrebuiltGmsCorePano": "com.google.android.gms",
         "SssAuthbridgePrebuilt": "com.google.android.sss.authbridge",
         "Tubesky": "com.android.vending",
-        "TVLauncher": "com.google.android.tvlauncher",
-        "TVRecommendations": "com.google.android.tvrecommendations",
+        "TVLauncherXPrebuilt": "com.google.android.apps.tv.launcherx",
+        "SetupWraithPrebuilt": "com.google.android.tungsten.setupwraith",
     },
     "system_ext": {
         "GoogleOneTimeInitializer": "com.google.android.onetimeinitializer",
@@ -30,6 +30,7 @@ APPS = {
     },
 }
 CONFIGS = (
+    "product/etc/permissions/privapp-permissions-atv-amati-product.xml",
     "product/etc/permissions/privapp-permissions-atv-product.xml",
     "product/etc/permissions/privapp-permissions-google-p.xml",
     "product/etc/sysconfig/google-hiddenapi-package-whitelist.xml",
@@ -70,7 +71,9 @@ def prepare(source, dest):
                     modules.append(f"fg95_jni_{app} := {' '.join(sorted(libs))}")
 
         for path in CONFIGS:
-            root = ET.fromstring(archive.read(f"system/{path}"))
+            name = Path(path).name
+            root = ET.fromstring(checked(source / name) if name in HASHES else
+                                 archive.read(f"system/{path}"))
             for entry in list(root):
                 package = entry.get("package") or entry.get("service", "").split("/")[0]
                 if package not in packages and entry.tag != "allow-implicit-broadcast":
@@ -88,11 +91,11 @@ def inventory(root):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("source", type=Path, help="Directory with the pinned ZIP and both TV APKs")
+    parser.add_argument("source", type=Path, help="Directory with the pinned ZIP, LauncherX APK and permissions XML")
     args = parser.parse_args()
     blobs = Path(__file__).resolve().parents[1] / "blobs"
     blobs.mkdir(exist_ok=True)
-    target = blobs / "gapps-atv"
+    target = blobs / "gapps-gtv"
     with TemporaryDirectory(dir=blobs) as temp:
         staged = Path(temp) / "gapps"
         prepare(args.source, staged)
