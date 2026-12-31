@@ -34,6 +34,9 @@ Google builds use Gboard for TV instead of LeanbackIME. Vanilla builds keep Lean
 Prepared builds default to Google TV Home, Google Setup Wizard, Play Store,
 Play services, Google Services Framework, the authentication bridge and one-time initializer.
 Google Setup Wizard replaces Lineage SetupWizard. Assistant and voice search are not included.
+The Google build includes `FG95TvProfile`, a local single-user service for LauncherX
+`1.0.858724980`. It does not create child profiles or switch accounts. Recheck the
+Binder interface before updating LauncherX.
 
 Set `FG95_GAPPS=false` for vanilla or `FG95_GAPPS=true` to require the prepared inputs.
 Run preparation again when upgrading from the old `gapps-atv` layout. First-run setup is intended for an unprovisioned device.

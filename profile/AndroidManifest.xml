@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.tv.profile">
+    <application android:allowBackup="false" android:label="FG95 TV Profile">
+        <service
+            android:name=".TvProfileService"
+            android:exported="true"
+            android:permission="android.permission.MANAGE_USERS">
+            <intent-filter>
+                <action android:name="com.android.tv.profile.ITvProfileManager" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
